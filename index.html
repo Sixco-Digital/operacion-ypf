@@ -19,7 +19,7 @@
 --font:"Montserrat",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--r:12px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:118px}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--font);overflow-x:clip;-webkit-text-size-adjust:100%}
 h1,h2,h3,h4,p{margin:0;letter-spacing:0}h1,h2,h3,h4{font-weight:500;line-height:1.2;text-wrap:balance}
 button,input,select{font:inherit;color:inherit}
@@ -43,12 +43,15 @@ button,input,select{font:inherit;color:inherit}
 
 <style>
 .head{position:sticky;top:0;z-index:40;background:#fff;box-shadow:0 1px 0 #DDE4E7;padding-top:env(safe-area-inset-top,0px)}
-.head-row{display:flex;align-items:center;gap:14px;padding-block:10px}
+.head-row{display:flex;align-items:center;gap:16px;padding-block:12px}
 .brand{display:flex;align-items:center;gap:14px}
-.brand .sx{height:34px;width:auto}
+.brand .sx{height:48px;width:auto}
 .brand .sep{width:1px;height:30px;background:#DDE4E7}
-.brand .ypf{height:28px;width:auto;border-radius:4px}
-.head-tag{margin-left:auto;font-size:12px;color:#5E6062;text-align:right;line-height:1.25}
+.brand .ypf{height:30px;width:auto;border-radius:4px}
+.head-tag{margin-left:auto;font-size:13px;color:#5E6062;white-space:nowrap}
+.head-btn{flex:none;text-decoration:none;font-size:14px;font-weight:500;color:#fff;background:#17785A;border-radius:999px;padding:8px 16px;min-height:38px;display:flex;align-items:center;white-space:nowrap}
+.head-btn.ghost{background:#E6F1F4;color:#00566C}
+@media (max-width:560px){.head-tag{display:none}.head-btn{margin-left:auto}.brand .sx{height:42px}.brand .ypf{height:26px}}
 .nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 16px 10px;margin-inline:-16px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}
 .nav::-webkit-scrollbar{display:none}
 .nav a{flex:none;text-decoration:none;font-size:13px;color:#00566C;background:#E6F1F4;padding:7px 12px;border-radius:999px;min-height:34px;display:flex;align-items:center;white-space:nowrap}
@@ -64,17 +67,9 @@ button,input,select{font:inherit;color:inherit}
         <span class="sep" aria-hidden="true"></span>
         <img class="ypf" src="assets/logo-ypf.png" alt="YPF" width="73" height="28">
       </div>
-      <div class="head-tag">Alta de<br>subcontratistas</div>
+      <div class="head-tag">Alta de subcontratistas</div>
+      <a class="head-btn" href="alta.html">Pedir el alta</a>
     </div>
-    <nav class="nav" id="nav" aria-label="Secciones">
-      <a href="#requisitos">Requisitos técnicos</a>
-      <a href="#afectacion">Afectación</a>
-      <a href="#aval">Aval</a>
-      <a href="#empresa">Empresa</a>
-      <a href="#mensual">Mes a mes</a>
-      <a href="#seguridad">Higiene y Seguridad</a>
-      <a href="alta.html" class="alta">Pedir el alta</a>
-    </nav>
   </div>
 </header>
 
@@ -513,12 +508,7 @@ if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserve
   const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}}),{rootMargin:"0px 0px -8% 0px"});
   els.forEach(el=>io.observe(el));
 }
-/* ---- Menú: sección activa ---- */
-const nav=$("#nav"),links=[...nav.querySelectorAll("a")],secs=links.map(l=>{const h=l.getAttribute("href");return h.startsWith("#")?document.querySelector(h):null});
-let cur=null,raf;
-const pick=()=>{const y=$(".head").getBoundingClientRect().bottom+60;let id=null;secs.forEach(s=>{if(s&&s.getBoundingClientRect().top<=y)id=s.id});
-  if(id===cur)return;cur=id;links.forEach(l=>{const h=l.getAttribute("href")==="#"+id;l.classList.toggle("on",h&&!l.classList.contains("alta"));if(h&&nav.scrollWidth>nav.clientWidth+2)nav.scrollTo({left:l.offsetLeft-16,behavior:"smooth"})})};
-addEventListener("scroll",()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(pick)},{passive:true});pick();
+
 }
 </script>
 </body>
