@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Solicitud de alta · Operación YPF</title>
+<meta name="claude:search" content="Formulario de solicitud de alta para empresas de transporte que quieren sumarse como subcontratistas de SIXCO en la Operación YPF. Se cargan datos de la empresa y, opcionalmente, tractores y enganches. Diseño en verde y azul petróleo con tipografía Montserrat.">
+<meta name="description" content="Todo lo que necesitás para darte de alta como subcontratista de SIXCO en la Operación YPF.">
+<meta name="theme-color" content="#00566C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--petrol:light-dark(#00728F,#2A9BB8);--deep:#00566C;--soft:light-dark(#E6F1F4,#13313A);
+--ink:light-dark(#231F20,#E9EEF0);--gray:light-dark(#5E6062,#A4AEB3);--bg:light-dark(#F4F6F7,#0E1619);--card:light-dark(#FFFFFF,#162227);--line:light-dark(#DDE4E7,#27363C);
+--green:light-dark(#17785A,#4CC58E);--green-soft:light-dark(#E3F2EB,#12322A);
+--orange:light-dark(#C9501A,#F5915A);--orange-bg:#F2742B;--orange-soft:light-dark(#FDECE2,#3A2416);
+--font:"Montserrat",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--r:12px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:118px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--font);overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3,h4,p{margin:0;letter-spacing:0}h1,h2,h3,h4{font-weight:500;line-height:1.2;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #5DB7CC;outline-offset:2px;border-radius:6px}
+.wrap{max-width:860px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.head{position:sticky;top:0;z-index:40;background:#fff;box-shadow:0 1px 0 #DDE4E7;padding-top:env(safe-area-inset-top,0px)}
+.head-row{display:flex;align-items:center;gap:14px;padding-block:10px}
+.brand{display:flex;align-items:center;gap:14px}
+.brand .sx{height:34px;width:auto}
+.brand .sep{width:1px;height:30px;background:#DDE4E7}
+.brand .ypf{height:28px;width:auto;border-radius:4px}
+.head-tag{margin-left:auto;font-size:12px;color:#5E6062;text-align:right;line-height:1.25}
+.nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 16px 10px;margin-inline:-16px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;text-decoration:none;font-size:13px;color:#00566C;background:#E6F1F4;padding:7px 12px;border-radius:999px;min-height:34px;display:flex;align-items:center;white-space:nowrap}
+.nav a.on{background:#00728F;color:#fff}
+.nav a.alta{background:#17785A;color:#fff}
+@media (min-width:800px){.nav{flex-wrap:wrap;-webkit-mask-image:none;mask-image:none;margin-inline:0;padding-inline:0}}
+</style>
+<header class="head">
+  <div class="wrap">
+    <div class="head-row">
+      <div class="brand">
+        <img class="sx" src="assets/logo-sixco.png" alt="SIXCO" width="78" height="34">
+        <span class="sep" aria-hidden="true"></span>
+        <img class="ypf" src="assets/logo-ypf.png" alt="YPF" width="73" height="28">
+      </div>
+      <div class="head-tag">Alta de<br>subcontratistas</div>
+    </div>
+    <nav class="nav" id="nav" aria-label="Secciones"><a href="index.html">← Ver requisitos de la operación</a><a href="#contacto">Contacto</a></nav>
+  </div>
+</header>
+
+<style>
+.hero{background:#00566C;color:#fff}
+.hero .wrap{padding-block:34px 30px;display:grid;gap:20px}
+.hero .eyebrow{font-size:13px;color:#A9D9E5}
+.hero h1{font-size:clamp(32px,8.6vw,50px);line-height:1.08}
+.hero h1 span{display:block;font-weight:300;font-size:.5em;margin-top:10px;line-height:1.3;color:#D7EAEF}
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.keys div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:12px 10px}
+.keys small{display:block;font-size:12.5px;color:#C7E2E9;line-height:1.3}
+.keys b{display:block;font-weight:500;font-size:clamp(15px,4.2vw,22px);line-height:1.2;margin-top:4px;color:#8FE0B8}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 18px;border-radius:10px;border:0;text-decoration:none;font-size:15px;font-weight:500;cursor:pointer}
+.btn.light{background:#fff;color:#00566C}
+.btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}
+.btn.pri{background:var(--petrol);color:#fff}
+.btn.go{background:#17785A;color:#fff}
+.btn.pri:disabled,.btn.go:disabled{opacity:.55;cursor:default}
+.btn.line{background:transparent;border:1px solid var(--line);color:var(--ink)}
+</style>
+
+
+<style>
+.band{padding-block:8px 40px;border-top:1px solid var(--line)}
+.band.tint{background:var(--soft)}
+.band.white{background:var(--card)}
+.band.gray{background:light-dark(#EDF1F3,#111C20)}
+.band.orange{background:light-dark(#FDF1E9,#2A1C12);border-top:4px solid var(--orange-bg)}
+.band.green{background:var(--green-soft)}
+.band.white .list{background:var(--bg)}
+.band.white .eng-c{background:var(--bg)}
+.hys-c{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.hys-c b{display:block;font-weight:500;font-size:16px}
+.hys-c .dato{font-size:15px;font-variant-numeric:tabular-nums}
+.hys-c .small{display:block;font-size:13px;color:var(--gray)}
+.btn.wa{background:#1F8F55;color:#fff}
+.mini-btn{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:13.5px;font-weight:500;color:#fff;background:#1F8F55;border-radius:8px;padding:7px 12px;min-height:36px;text-decoration:none}
+.cuits{display:grid;gap:6px;margin-top:2px}
+.cuits div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;background:var(--soft);border-radius:8px;padding:9px 12px;font-size:14px}
+.cuits em{font-style:normal;color:var(--gray);white-space:nowrap;font-variant-numeric:tabular-nums}
+.block-t{padding:30px 0 4px;display:grid;gap:4px}
+.block-t h2{font-size:clamp(19px,5vw,24px);color:var(--petrol);text-transform:uppercase}
+.block-t p{font-size:14.5px;color:var(--gray)}
+.block-t p b{font-weight:500;color:var(--orange)}
+.sec{padding-block:22px 0;display:grid;gap:12px}
+.sec-head{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}
+.num{width:36px;height:36px;border-radius:10px;background:var(--petrol);color:#fff;display:grid;place-items:center;font-size:16px;font-weight:500}
+.sec-head h2,.sec-head h3{font-size:clamp(20px,5.4vw,24px)}
+.sec-head p{font-size:14.5px;color:var(--gray);margin-top:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.hl{color:var(--orange)}
+.two{display:grid;gap:12px;margin-top:16px}
+@media (min-width:720px){.two{grid-template-columns:1fr 1fr;align-items:start}}
+</style>
+<style>
+.list{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.list>li{display:grid;grid-template-columns:24px 1fr;gap:12px;padding:13px 16px;align-items:start}
+.list>li+li{border-top:1px solid var(--line)}
+.list>li::before{content:"";width:20px;height:20px;margin-top:2px;border-radius:50%;background:var(--green-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317785A' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center/13px no-repeat}
+.list>li.alert-li{background:var(--orange-soft);border-top:1px solid var(--orange-bg)}
+.list>li.alert-li .r-t{color:var(--ink)}
+.list>li.alert-li b{font-weight:600;color:var(--orange)}
+.list>li.alert-li::before{background:var(--orange-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M12 6v8M12 18v.5'/%3E%3C/svg%3E") center/14px no-repeat}
+.list.ol{counter-reset:n}
+.list.ol>li{counter-increment:n}
+.list.ol>li::before{content:counter(n);background:var(--soft);color:var(--petrol);font-size:12px;font-weight:500;display:grid;place-items:center}
+.list>li.cond::before{background:var(--orange-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C9501A' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M12 7v6M12 17v.5'/%3E%3C/svg%3E") center/13px no-repeat}
+.r-t{font-size:15.5px;line-height:1.4}
+.r-d{font-size:14px;color:var(--gray);margin-top:3px}
+.val{display:inline-block;font-size:14px;color:var(--green);background:var(--green-soft);border-radius:6px;padding:1px 8px;margin-left:2px;font-weight:500;line-height:1.5;white-space:nowrap}
+.tag{display:inline-block;font-size:12.5px;border-radius:999px;padding:3px 10px;margin-top:3px}
+.tag.o{color:var(--orange);background:var(--orange-soft)}
+.tag.g{color:var(--green);background:var(--green-soft)}
+.sub{margin:6px 0 0;padding-left:18px;font-size:14px;color:var(--gray);display:grid;gap:3px}
+.more summary{cursor:pointer;font-size:14px;color:var(--petrol);list-style:none;display:inline-flex;align-items:center;gap:6px;min-height:36px;margin-top:4px}
+.more summary::-webkit-details-marker{display:none}
+.more summary::after{content:"+";font-size:18px;line-height:1}
+.more[open] summary::after{content:"–"}
+.sat{list-style:none;margin:4px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+@media (min-width:640px){.sat{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.sat li{font-size:13px;background:var(--bg);border-radius:7px;padding:7px 9px;line-height:1.3}
+/* Alerta 0 km */
+.alerta{border-radius:var(--r);background:var(--orange-soft);border:1px solid var(--orange-bg);padding:16px;display:grid;gap:10px}
+.alerta .lbl{justify-self:start;font-size:12.5px;background:var(--orange-bg);color:#fff;border-radius:999px;padding:4px 11px}
+.alerta h3{font-size:18px;color:var(--ink)}
+.alerta h3 em{font-style:normal;color:var(--orange)}
+.alerta p{font-size:14.5px;color:var(--ink)}
+.alerta .si-no{display:grid;gap:8px}
+@media (min-width:640px){.alerta .si-no{grid-template-columns:1fr 1fr}}
+.alerta .si-no div{background:var(--card);border-radius:9px;padding:10px 12px;font-size:14px}
+.alerta .si-no b{display:block;font-weight:500;font-size:13px;margin-bottom:2px}
+.alerta .si-no .y b{color:var(--orange)}
+.alerta .si-no .n b{color:var(--green)}
+</style>
+<style>
+.common{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.common .val{margin:0}
+.eng{display:grid;gap:12px}
+@media (min-width:680px){.eng{grid-template-columns:1fr 1fr;align-items:start}}
+.eng-c{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.eng-c>h3{font-size:18px;padding:14px 16px;background:var(--petrol);color:#fff}
+.eng-c .list{border:0;border-radius:0}
+.eng-c .alerta{border-radius:0;border:0;border-top:1px solid var(--orange-bg)}
+</style>
+
+
+
+<style>
+.solicitud{margin-top:0;background:var(--card);border-top:1px solid var(--line)}
+.alta-top{background:#17785A;color:#fff}
+.alta-top .wrap{padding-block:28px 24px;display:grid;gap:8px}
+.alta-top h2{font-size:clamp(26px,7vw,36px)}
+.alta-top p{color:#DDF2E8;font-weight:300}
+.pasos{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pasos a{font-size:13px;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:6px 12px;min-height:34px;display:flex;align-items:center}
+.paso{padding-block:28px 8px;display:grid;gap:14px}
+.paso+.paso{border-top:1px solid var(--line)}
+.paso-h{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}
+.paso-h i{width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-style:normal;font-size:15px}
+.paso-h h3{font-size:20px}
+.paso-h p{font-size:14px;color:var(--gray);margin-top:2px}
+.fgrid{display:grid;gap:12px}
+@media (min-width:640px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.fgrid .full{grid-column:1/-1}}
+.field{display:grid;gap:5px;align-content:start}
+.field label{font-size:14px;color:var(--gray)}
+.field input,.field select{min-height:48px;border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:16px;background:var(--card);width:100%}
+.field input:focus,.field select:focus{outline:2px solid var(--petrol);outline-offset:0;border-color:var(--petrol)}
+.field input[aria-invalid=true],.field select[aria-invalid=true]{border-color:#C0392B}
+.warn{font-size:12.5px;color:var(--orange)}
+.warn:empty{display:none}
+/* Unidades */
+.unit-list{display:grid;gap:10px}
+.unit{background:var(--bg);border-radius:var(--r);padding:14px;display:grid;gap:10px}
+.unit-h{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.unit-h b{font-weight:500}
+.unit-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:640px){.unit-g{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.unit-g .field input,.unit-g .field select{background:var(--card)}
+.x{border:0;background:transparent;color:var(--gray);cursor:pointer;font-size:14px;min-height:36px;padding:0 6px;text-decoration:underline}
+.add{border:1.5px dashed var(--petrol);background:transparent;color:var(--petrol);border-radius:10px;min-height:48px;cursor:pointer;font-size:15px;width:100%}
+.ugroup{display:grid;gap:10px}
+.ugroup h4{font-size:16px}
+/* Checklist */
+.cl-g{display:grid;gap:8px}
+.cl-g+.cl-g{margin-top:10px}
+.cl-g h4{font-size:16px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.cl-g h4 small{font-size:13px;color:var(--gray);font-weight:400;font-variant-numeric:tabular-nums}
+.cl{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:var(--r)}
+.cl li{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:11px 14px;align-items:start}
+.cl li+li{border-top:1px solid var(--line)}
+.cl input[type=checkbox]{width:24px;height:24px;margin:0;accent-color:#17785A}
+.cl label{font-size:15px;line-height:1.4;cursor:pointer}
+.cl .tag{margin-top:4px}
+.att{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.att label.up{font-size:13.5px;color:var(--petrol);border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer;min-height:36px;display:inline-flex;align-items:center;gap:6px}
+.att input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+.file{font-size:12.5px;background:var(--green-soft);color:var(--green);border-radius:999px;padding:4px 6px 4px 10px;display:inline-flex;align-items:center;gap:4px;max-width:100%}
+.file span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:180px}
+.file button{border:0;background:transparent;color:inherit;cursor:pointer;font-size:15px;line-height:1;padding:2px 4px}
+.resumen{background:var(--bg);border-radius:var(--r);padding:14px;display:grid;gap:8px}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green);width:0;transition:width .3s}
+.consent{display:grid;grid-template-columns:24px 1fr;gap:10px;font-size:14px;color:var(--gray);align-items:start}
+.consent input{width:22px;height:22px;margin:1px 0 0;accent-color:#17785A}
+.hp{position:absolute;left:-9999px}
+.msg{border-radius:var(--r);padding:14px 16px;font-size:15px}
+.msg.ok{background:var(--green-soft);color:var(--green)}
+.msg.err{background:var(--orange-soft);color:var(--orange)}
+.msg[hidden]{display:none}
+.small{font-size:13px;color:var(--gray)}
+</style>
+<section class="solicitud" id="alta">
+  <div class="alta-top">
+    <div class="wrap">
+      <p style="font-size:13px;color:#BFE6D3">SIXCO · Operación YPF</p><h2>Solicitud de alta</h2>
+      <p>Si cumplís los requisitos, completá esta solicitud para que avancemos. El área documental de SIXCO revisa la información y te contacta. ¿Todavía no viste los requisitos? <a href="index.html" style="color:#fff">Revisalos acá</a>.</p>
+      <nav class="pasos" aria-label="Pasos de la solicitud"><a href="#paso1">1 · Empresa</a><a href="#paso2">2 · Unidades</a><a href="#paso3">3 · Enviar</a></nav>
+    </div>
+  </div>
+  <form class="wrap" id="form" novalidate>
+
+    <div class="paso" id="paso1">
+      <div class="paso-h"><i>1</i><div><h3>Datos de la empresa</h3></div></div>
+      <div class="fgrid">
+        <div class="field full"><label for="razon">Razón social</label><input id="razon" name="razonSocial" autocomplete="organization" required></div>
+        <div class="field"><label for="cuit">CUIT</label><input id="cuit" name="cuit" inputmode="numeric" placeholder="30-12345678-9" required></div>
+        <div class="field"><label for="pais">País</label><input id="pais" name="pais" value="Argentina" autocomplete="country-name" required></div>
+        <div class="field full"><label for="dir">Dirección</label><input id="dir" name="direccion" autocomplete="street-address" required></div>
+        <div class="field"><label for="prov">Provincia</label><select id="prov" name="provincia" required><option value="">Elegí una provincia</option></select></div>
+        <div class="field"><label for="loc">Localidad</label><input id="loc" name="localidad" autocomplete="address-level2" required></div>
+        <div class="field"><label for="cp">Código postal</label><input id="cp" name="codigoPostal" autocomplete="postal-code" required></div>
+        <div class="field"><label for="tel">Teléfono</label><input id="tel" name="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ej: 11 2345-6789" required></div>
+        <div class="field"><label for="ref">Nombre del referente</label><input id="ref" name="referente" autocomplete="name" required></div>
+        <div class="field"><label for="mail">Email del referente</label><input id="mail" name="emailReferente" type="email" inputmode="email" autocomplete="email" required></div>
+      </div>
+    </div>
+
+    <div class="paso" id="paso2">
+      <div class="paso-h"><i>2</i><div><h3>Unidades que querés sumar</h3><p><b style="font-weight:500;color:var(--petrol)">Opcional.</b> Completalo si ya tenés definidas las unidades que vas a sumar a la operación. Podés agregar todas las que necesites.</p></div></div>
+      <div class="ugroup"><h4>Tractores</h4><div class="unit-list" id="trList"></div><button class="add" type="button" data-add="tr">+ Agregar tractor</button></div>
+      <div class="ugroup"><h4>Enganches</h4><div class="unit-list" id="enList"></div><button class="add" type="button" data-add="en">+ Agregar enganche</button></div>
+    </div>
+
+    <div class="paso" id="paso3">
+      <div class="paso-h"><i>3</i><div><h3>Revisá y enviá</h3></div></div>
+      <input class="hp" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="consent"><input type="checkbox" id="ok" required><span>Acepto que SIXCO use estos datos para contactarme y gestionar el alta como subcontratista de la Operación YPF.</span></label>
+      <div class="msg err" id="formErr" hidden></div>
+      <div><button class="btn go" type="submit" id="send">Enviar solicitud de alta</button></div>
+    </div>
+  </form>
+  <div class="wrap"><div class="msg ok" id="sent" hidden style="margin-block:24px"></div></div>
+</section>
+
+<style>
+.contacto{display:grid;gap:10px}
+@media (min-width:640px){.contacto{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.contacto .card{display:grid;gap:8px;align-content:start}
+.contacto b{font-weight:500;font-size:16px}
+.contacto span{color:var(--gray);font-size:14px}
+.contacto .dato{font-size:16px;color:var(--ink);user-select:all;word-break:break-all}
+.btn.wa{background:#1F8F55;color:#fff}
+</style>
+<div class="wrap">
+  <section class="sec" id="contacto">
+    <div class="sec-head"><div></div><div style="grid-column:1/-1"><h2>¿Tenés dudas?</h2><p>Escribile al área documental de SIXCO.</p></div></div>
+    <div class="contacto">
+      <div class="card"><span>WhatsApp</span><b>Ignacio · Área documental</b><span class="dato">+54 9 11 3815-3097</span><a class="btn wa" data-wa href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a></div>
+      <div class="card"><span>Email</span><b>Documentación SIXCO</b><span class="dato">documentacion@sixco.com.ar</span><a class="btn line" href="mailto:documentacion@sixco.com.ar?subject=Alta%20subcontratista%20Operaci%C3%B3n%20YPF">Enviar un email</a></div>
+    </div>
+  </section>
+</div>
+
+<style>
+footer{margin-top:40px;background:#00566C;color:#D7EAEF;padding-bottom:84px}
+footer .wrap{padding-block:24px;display:grid;gap:4px;font-size:13.5px;font-weight:300}
+footer b{font-weight:500;color:#fff;font-size:15px}
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;display:flex;align-items:center;gap:8px;background:#1F8F55;color:#fff;text-decoration:none;border-radius:999px;min-height:56px;padding:0 18px 0 14px;box-shadow:0 6px 18px rgba(0,0,0,.22);font-size:15px;font-weight:500}
+.fab svg{flex:none}
+</style>
+<footer><div class="wrap"><b>SIXCO · Operación YPF</b><span>Construimos Valor · Transportamos Confianza</span></div></footer>
+
+<a class="fab" data-wa href="#" target="_blank" rel="noopener" aria-label="Consultas por WhatsApp con Ignacio, área documental"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg>Consultas</a>
+
+<script>
+{
+/* ===== CONFIGURACIÓN =====
+   endpoint: URL de la aplicación web de Google Apps Script (ver LEEME.md). Vacío = modo prueba. */
+const CONFIG={endpoint:"https://script.google.com/macros/s/AKfycbxYQObfbXN_rurjplvDiK2nfx_8BrNuMk04r1cXcJ43lK7lXih-vKOWREFu9Ua7mXg/exec",whatsapp:"5491138153097",mensaje:"Hola Ignacio, tengo una consulta sobre el alta en la Operación YPF."};
+const SAT=["SILSTECH SA","DATATRUCK","FULL - MAR","GESTYA","STRIX FLOTA LOGÍSTICA","RSV","MICROTRACK","RUTA YPF","SITRACK","INFOTRACK","LOCALSAT (cybermapa)","EFISAT/IMSEG (IMS)","PRESSA S.A.","ALLTRACK SA","USS","SIAC Seguridad","FLEET POSITION SCANIA","STOPSAT","DVL (DVL SAT)"];
+const PROV=["Buenos Aires","CABA","Catamarca","Chaco","Chubut","Córdoba","Corrientes","Entre Ríos","Formosa","Jujuy","La Pampa","La Rioja","Mendoza","Misiones","Neuquén","Río Negro","Salta","San Juan","San Luis","Santa Cruz","Santa Fe","Santiago del Estero","Tierra del Fuego","Tucumán"];
+const CAPACIDAD=["52,5 tn","55 tn","55,5 tn"];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const YEAR=new Date().getFullYear();
+
+if($("#sat")){$("#sat").innerHTML=SAT.map(x=>`<li>${esc(x)}</li>`).join("");$("#satSum").textContent=`Ver los ${SAT.length} prestadores homologados`;}
+if($("#prov"))$("#prov").insertAdjacentHTML("beforeend",PROV.map(p=>`<option>${esc(p)}</option>`).join(""));
+$$("[data-wa]").forEach(a=>a.href=`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(CONFIG.mensaje)}`);
+$$("[data-wa-doc]").forEach(a=>a.href=`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent("Hola, necesito la One Page para la afectación de unidades a la Operación YPF.")}`);
+
+/* ---- Unidades repetibles ---- */
+let uid=0;
+const unitHTML=(k,n)=>{const i=++uid;return k==="tr"
+ ?`<div class="unit" data-k="tr"><div class="unit-h"><b>Tractor ${n}</b><button class="x" type="button" data-del>Quitar</button></div><div class="unit-g">
+   <div class="field"><label for="u${i}d">Dominio</label><input id="u${i}d" data-f="dominio" autocapitalize="characters" placeholder="AB123CD"></div>
+   <div class="field"><label for="u${i}p">Potencia (HP)</label><input id="u${i}p" data-f="potencia" type="number" inputmode="numeric" min="0" placeholder="Ej: 420"><span class="warn" data-w="p"></span></div>
+   <div class="field"><label for="u${i}a">Año</label><input id="u${i}a" data-f="anio" type="number" inputmode="numeric" min="1980" max="${YEAR+1}" placeholder="Ej: 2019"><span class="warn" data-w="a"></span></div>
+   <div class="field"><label for="u${i}k">¿Es 0 km?</label><select id="u${i}k" data-f="ceroKm"><option value="No">No</option><option value="Sí">Sí</option></select></div></div></div>`
+ :`<div class="unit" data-k="en"><div class="unit-h"><b>Enganche ${n}</b><button class="x" type="button" data-del>Quitar</button></div><div class="unit-g">
+   <div class="field"><label for="u${i}t">Tipo</label><select id="u${i}t" data-f="tipo"><option>Batea</option><option>Bivuelco</option></select></div>
+   <div class="field"><label for="u${i}d">Dominio</label><input id="u${i}d" data-f="dominio" autocapitalize="characters" placeholder="AB123CD"></div>
+   <div class="field"><label for="u${i}c">Capacidad de carga</label><select id="u${i}c" data-f="capacidad"><option value="">Elegí</option>${CAPACIDAD.map(c=>`<option>${c}</option>`).join("")}</select></div>
+   <div class="field"><label for="u${i}a">Año</label><input id="u${i}a" data-f="anio" type="number" inputmode="numeric" min="1980" max="${YEAR+1}" placeholder="Ej: 2020"><span class="warn" data-w="a"></span></div></div></div>`};
+const renum=()=>["tr","en"].forEach(k=>$$(`#${k}List .unit`).forEach((u,n)=>u.querySelector(".unit-h b").textContent=`${k==="tr"?"Tractor":"Enganche"} ${n+1}`));
+const addUnit=k=>{const L=$(`#${k}List`);L.insertAdjacentHTML("beforeend",unitHTML(k,L.children.length+1));};
+if($("#trList")){addUnit("tr");addUnit("en");}
+document.addEventListener("click",e=>{
+  const a=e.target.closest("[data-add]");if(a){addUnit(a.dataset.add);const L=$(`#${a.dataset.add}List`);L.lastElementChild.querySelector("input").focus();return}
+  const d=e.target.closest("[data-del]");if(d){d.closest(".unit").remove();renum();return}
+});
+document.addEventListener("input",e=>{
+  const u=e.target.closest(".unit");if(!u)return;
+  if(e.target.dataset.f==="dominio")e.target.value=e.target.value.toUpperCase().replace(/\s/g,"");
+  const p=u.querySelector('[data-f="potencia"]'),a=u.querySelector('[data-f="anio"]'),k=u.dataset.k;
+  if(p)u.querySelector('[data-w="p"]').textContent=p.value&&+p.value<=315?"Se requieren más de 315 HP.":"";
+  const lim=k==="tr"?15:10;
+  u.querySelector('[data-w="a"]').textContent=a.value&&a.value.length===4&&YEAR-(+a.value)>=lim?`Supera la antigüedad máxima (menor a ${lim} años).`:"";
+});
+
+/* ---- Envío ---- */
+const form=$("#form"),err=$("#formErr");
+if(form){
+const cuitOk=c=>{const d=c.replace(/\D/g,"");if(d.length!==11)return false;const m=[5,4,3,2,7,6,5,4,3,2];let s=0;for(let i=0;i<10;i++)s+=+d[i]*m[i];let v=11-s%11;v=v===11?0:v===10?9:v;return v===+d[10]};
+$("#cuit").addEventListener("blur",e=>{const d=e.target.value.replace(/\D/g,"");if(d.length===11)e.target.value=`${d.slice(0,2)}-${d.slice(2,10)}-${d.slice(10)}`});
+const units=k=>$$(`#${k}List .unit`).map(u=>Object.fromEntries([...u.querySelectorAll("[data-f]")].map(i=>[i.dataset.f,i.value.trim()]))).filter(x=>x.dominio||x.anio||x.potencia||x.capacidad);
+form.addEventListener("submit",async e=>{
+  e.preventDefault();err.hidden=true;
+  const bad=[];
+  form.querySelectorAll("#paso1 [required],#ok").forEach(i=>{
+    let ok=i.type==="checkbox"?i.checked:i.value.trim()!=="";
+    if(ok&&i.id==="cuit")ok=cuitOk(i.value);
+    if(ok&&i.type==="email")ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(i.value.trim());
+    i.setAttribute("aria-invalid",!ok);if(!ok)bad.push(i);
+  });
+  if(bad.length){
+    err.textContent=bad.length===1&&bad[0].id==="ok"?"Para enviar, aceptá el uso de tus datos.":bad.some(i=>i.id==="cuit")&&$("#cuit").value.trim()?"Revisá el CUIT: tiene que tener 11 números válidos.":"Completá los datos de la empresa marcados en rojo.";
+    err.hidden=false;bad[0].focus();return;
+  }
+  if(form.web.value)return;
+  const empresa={};["razonSocial","cuit","pais","direccion","provincia","localidad","codigoPostal","telefono","referente","emailReferente"].forEach(k=>empresa[k]=form.elements[k].value.trim());
+  const btn=$("#send");btn.disabled=true;btn.textContent="Enviando…";
+  try{
+    const payload={...empresa,tractores:units("tr"),enganches:units("en")};
+    if(!CONFIG.endpoint){console.log("Modo prueba:",payload);await new Promise(r=>setTimeout(r,700))}
+    else await fetch(CONFIG.endpoint,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});
+    form.hidden=true;$(".pasos").hidden=true;const ok=$("#sent");ok.hidden=false;
+    ok.textContent=CONFIG.endpoint?`¡Listo! Recibimos la solicitud de ${empresa.razonSocial}. El área documental de SIXCO te va a contactar para avanzar con el alta. Consultas: documentacion@sixco.com.ar`:"Modo prueba: la solicitud no se envió porque todavía no está conectada la planilla.";
+    ok.scrollIntoView({block:"center"});
+  }catch(x){err.textContent="No pudimos enviar la solicitud. Revisá tu conexión y probá de nuevo.";err.hidden=false;btn.disabled=false;btn.textContent="Enviar solicitud de alta"}
+});
+
+}
+/* ---- Menú: sección activa ---- */
+const nav=$("#nav"),links=[...nav.querySelectorAll("a")],secs=links.map(l=>{const h=l.getAttribute("href");return h.startsWith("#")?document.querySelector(h):null});
+let cur=null,raf;
+const pick=()=>{const y=$(".head").getBoundingClientRect().bottom+60;let id=null;secs.forEach(s=>{if(s&&s.getBoundingClientRect().top<=y)id=s.id});
+  if(id===cur)return;cur=id;links.forEach(l=>{const h=l.getAttribute("href")==="#"+id;l.classList.toggle("on",h&&!l.classList.contains("alta"));if(h&&nav.scrollWidth>nav.clientWidth+2)nav.scrollTo({left:l.offsetLeft-16,behavior:"smooth"})})};
+addEventListener("scroll",()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(pick)},{passive:true});pick();
+}
+</script>
+</body>
+</html>

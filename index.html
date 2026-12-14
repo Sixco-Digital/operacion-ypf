@@ -61,8 +61,8 @@ button,input,select{font:inherit;color:inherit}
       <a href="#aval">Aval</a>
       <a href="#empresa">Empresa</a>
       <a href="#mensual">Mes a mes</a>
-      <a href="#seguridad">Seguridad</a>
-      <a href="#alta" class="alta">Pedir el alta</a>
+      <a href="#seguridad">Higiene y Seguridad</a>
+      <a href="alta.html" class="alta">Pedir el alta</a>
     </nav>
   </div>
 </header>
@@ -89,13 +89,28 @@ button,input,select{font:inherit;color:inherit}
 <section class="hero">
   <div class="wrap">
     <h1>Sumá tus unidades a la Operación YPF<span>Todo lo que necesitás para darte de alta como subcontratista.</span></h1>
-    <div class="cta"><a class="btn light" href="#requisitos">Ver requisitos</a><a class="btn ghost" href="#alta">Pedir el alta</a></div>
+    <div class="cta"><a class="btn light" href="#requisitos">Ver requisitos</a><a class="btn ghost" href="alta.html">Pedir el alta</a></div>
   </div>
 </section>
 
 <style>
-.band{padding-block:8px 36px}
-.band.tint{background:var(--soft);border-block:1px solid var(--line)}
+.band{padding-block:8px 40px;border-top:1px solid var(--line)}
+.band.tint{background:var(--soft)}
+.band.white{background:var(--card)}
+.band.gray{background:light-dark(#EDF1F3,#111C20)}
+.band.orange{background:light-dark(#FDF1E9,#2A1C12);border-top:4px solid var(--orange-bg)}
+.band.green{background:var(--green-soft)}
+.band.white .list{background:var(--bg)}
+.band.white .eng-c{background:var(--bg)}
+.hys-c{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.hys-c b{display:block;font-weight:500;font-size:16px}
+.hys-c .dato{font-size:15px;font-variant-numeric:tabular-nums}
+.hys-c .small{display:block;font-size:13px;color:var(--gray)}
+.btn.wa{background:#1F8F55;color:#fff}
+.mini-btn{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:13.5px;font-weight:500;color:#fff;background:#1F8F55;border-radius:8px;padding:7px 12px;min-height:36px;text-decoration:none}
+.cuits{display:grid;gap:6px;margin-top:2px}
+.cuits div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;background:var(--soft);border-radius:8px;padding:9px 12px;font-size:14px}
+.cuits em{font-style:normal;color:var(--gray);white-space:nowrap;font-variant-numeric:tabular-nums}
 .block-t{padding:30px 0 4px;display:grid;gap:4px}
 .block-t h2{font-size:clamp(19px,5vw,24px);color:var(--petrol);text-transform:uppercase}
 .block-t p{font-size:14.5px;color:var(--gray)}
@@ -207,14 +222,14 @@ button,input,select{font:inherit;color:inherit}
 
 <main>
 <!-- ===== AFECTACIÓN ===== -->
-<div class="band" id="afectacion">
+<div class="band white" id="afectacion">
   <div class="wrap">
     <div class="block-t"><h2>Documentación para afectación de vehículos</h2><p><b>Se envía por única vez.</b></p></div>
     <div class="two">
       <div class="eng-c">
         <h3>Tractor</h3>
         <ol class="list ol">
-          <li><div><p class="r-t">One Page completa y firmada digital o electrónicamente</p><span class="tag g">Solicitala al área documental</span></div></li>
+          <li><div><p class="r-t">One Page completa y firmada digital o electrónicamente</p><p class="r-d">Solicitala al área documental.</p><a class="mini-btn" data-wa-doc href="#" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>Área documental</a></div></li>
           <li><div><p class="r-t">Título de propiedad o contrato de alquiler</p></div></li>
           <li><div><p class="r-t">Certificado de fabricación</p></div></li>
           <li><div><p class="r-t">Fotografías del frente, laterales y parte trasera</p><p class="r-d">Con el dominio legible.</p></div></li>
@@ -224,7 +239,7 @@ button,input,select{font:inherit;color:inherit}
       <div class="eng-c">
         <h3>Enganche</h3>
         <ol class="list ol">
-          <li><div><p class="r-t">One Page completa y firmada digital o electrónicamente</p><span class="tag g">Solicitala al área documental</span></div></li>
+          <li><div><p class="r-t">One Page completa y firmada digital o electrónicamente</p><p class="r-d">Solicitala al área documental.</p><a class="mini-btn" data-wa-doc href="#" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>Área documental</a></div></li>
           <li><div><p class="r-t">Título de propiedad o contrato de alquiler</p></div></li>
           <li><div><p class="r-t">Certificado de fabricación</p><p class="r-d">Para unidades 0 km, incluí el número de aprobación.</p></div></li>
           <li><div><p class="r-t">Fotografías del frente, laterales y parte trasera</p><p class="r-d">Con el dominio legible.</p></div></li>
@@ -238,7 +253,7 @@ button,input,select{font:inherit;color:inherit}
 </div>
 
 <!-- ===== AVAL ===== -->
-<div class="band" id="aval">
+<div class="band gray" id="aval">
   <div class="wrap">
     <div class="block-t"><h2>Documentación para aval</h2><p>Una vez aprobada la afectación, la siguiente documentación conforma el aval de los recursos.</p></div>
     <div class="two">
@@ -248,7 +263,7 @@ button,input,select{font:inherit;color:inherit}
           <li><div><p class="r-t">Título de propiedad o contrato de alquiler</p></div></li>
           <li><div><p class="r-t">Cédula verde</p></div></li>
           <li><div><p class="r-t">VTV <span class="val">Las 3 páginas</span></p></div></li>
-          <li><div><p class="r-t">Póliza de seguro con subrogación</p><span class="tag o">No se aceptan constancias</span></div></li>
+          <li><div><p class="r-t">Póliza de seguro con subrogación a YPF y SIX-CO</p><span class="tag o">No se aceptan constancias</span><details class="more"><summary>Ver CUIT de las empresas</summary><div class="cuits"><div><span>YPF S.A.</span><em>CUIT 30-54668997-9</em></div><div><span>SIX-CO S.A.</span><em>CUIT 33-71086910-9</em></div></div></details></div></li>
         </ul>
       </div>
       <div class="eng-c" id="chofer">
@@ -258,7 +273,7 @@ button,input,select{font:inherit;color:inherit}
           <li><div><p class="r-t">Licencia de conducir</p></div></li>
           <li><div><p class="r-t">Contacto del chofer</p><p class="r-d">Número de teléfono y correo.</p></div></li>
           <li><div><p class="r-t">Alta temprana y resumen de relaciones laborales activas</p></div></li>
-          <li><div><p class="r-t">Póliza de ART con cláusula de no repetición a YPF y a SIX-CO</p><p class="r-d">Con nómina del personal y libre de deuda.</p><span class="tag o">No se aceptan constancias</span></div></li>
+          <li><div><p class="r-t">Póliza de ART con cláusula de no repetición a YPF y a SIX-CO</p><p class="r-d">Con nómina del personal.</p><span class="tag o">No se aceptan constancias</span><details class="more"><summary>Ver CUIT de las empresas</summary><div class="cuits"><div><span>YPF S.A.</span><em>CUIT 30-54668997-9</em></div><div><span>SIX-CO S.A.</span><em>CUIT 33-71086910-9</em></div></div></details></div></li>
           <li><div><p class="r-t">Póliza de Seguro de Vida Obligatorio</p><p class="r-d">Con nómina.</p></div></li>
           <li><div><p class="r-t">Examen médico EPAP</p><span class="tag g">Consultá con el área documental</span></div></li>
           <li><div><p class="r-t">Curso de manejo defensivo</p><span class="tag g">Si no lo tiene, lo gestionamos desde SIXCO</span></div></li>
@@ -270,7 +285,7 @@ button,input,select{font:inherit;color:inherit}
 </div>
 
 <!-- ===== EMPRESA ===== -->
-<div class="band" id="empresa">
+<div class="band white" id="empresa">
   <div class="wrap">
     <div class="block-t"><h2>Documentación de la empresa</h2><p>Se envía en PDF.</p></div>
     <ul class="list" style="margin-top:16px">
@@ -287,13 +302,13 @@ button,input,select{font:inherit;color:inherit}
 </div>
 
 <style>
-.compromiso{background:var(--orange-soft);border:1px solid var(--orange-bg);border-radius:var(--r);padding:20px 16px;display:grid;gap:14px}
+.compromiso{display:grid;gap:16px}
 .compromiso .lbl{justify-self:start;font-size:13px;background:var(--orange-bg);color:#fff;border-radius:999px;padding:5px 12px}
 .compromiso h2{font-size:clamp(22px,6vw,28px)}
 .compromiso>p{color:var(--ink)}
 .mens{display:grid;gap:10px}
 @media (min-width:700px){.mens{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.mens .card{border:0}
+.mens .card{border:1px solid light-dark(#F6D7C3,#4A2E1C)}
 .mens h3{font-size:16px;margin-bottom:8px;color:var(--orange)}
 .mens ul{margin:0;padding-left:18px;display:grid;gap:5px;font-size:14.5px;color:var(--ink)}
 .go-band{background:var(--green-soft);border:1px solid var(--green);border-radius:var(--r);padding:18px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
@@ -301,12 +316,10 @@ button,input,select{font:inherit;color:inherit}
 .go-band span{display:block;font-size:14px;color:var(--gray);font-weight:400;margin-top:2px}
 </style>
 <!-- ===== COMPROMISO MENSUAL ===== -->
-<div class="band" id="mensual">
+<div class="band orange" id="mensual">
   <div class="wrap">
-    <div class="compromiso" style="margin-top:30px">
-      <span class="lbl">Después del alta</span>
-      <h2>Compromiso mensual</h2>
-      <p>Una vez dado de alta como subcontratista, <span class="hl">todos los meses</span> tenés que presentar esta documentación:</p>
+    <div class="compromiso">
+      <div class="block-t"><span class="lbl">Después del alta</span><h2 style="color:var(--orange)">Compromiso mensual</h2><p>Una vez dado de alta como subcontratista, <b>todos los meses</b> tenés que presentar esta documentación:</p></div>
       <div class="mens">
         <div class="card"><h3>Aportes</h3><ul><li>F931</li><li>Acuse</li><li>VEP</li><li>Comprobante de pago</li></ul></div>
         <div class="card"><h3>Contribución sindical</h3><ul><li>Boleta del sindicato y comprobante de pago.</li><li>Boleta de Federación Patronal y comprobante de pago.</li><li>Boleta de obra social y comprobante de pago.</li><li>Nómina sindical.</li></ul></div>
@@ -317,9 +330,9 @@ button,input,select{font:inherit;color:inherit}
 </div>
 
 <!-- ===== SEGURIDAD ===== -->
-<div class="band" id="seguridad">
+<div class="band green" id="seguridad">
   <div class="wrap">
-    <div class="block-t"><h2>Seguridad</h2><p>Lo que necesitás para ingresar a planta.</p></div>
+    <div class="block-t"><h2 style="color:var(--green)">Higiene y Seguridad</h2><p>Lo que necesitás para ingresar a planta.</p></div>
     <div class="two">
       <div class="eng-c">
         <h3>Protección personal</h3>
@@ -342,122 +355,22 @@ button,input,select{font:inherit;color:inherit}
         </ul>
       </div>
     </div>
+    <div class="hys-c">
+      <div><span class="small">Consultas de Higiene y Seguridad</span><b>Majo · HYS SIXCO</b><span class="dato">+54 9 11 3814-7785</span></div>
+      <a class="btn wa" href="https://wa.me/5491138147785?text=Hola%20Majo%2C%20tengo%20una%20consulta%20de%20Higiene%20y%20Seguridad%20sobre%20la%20Operaci%C3%B3n%20YPF." target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    </div>
   </div>
 </div>
 
+<div class="band white" style="padding-top:28px">
 <div class="wrap">
-  <section class="sec" style="padding-top:8px">
-    <div class="go-band"><p>¿Cumplís los requisitos?<span>Pedí el alta para que avancemos.</span></p><a class="btn go" href="#alta">Pedir el alta</a></div>
+  <section class="sec" style="padding-top:0">
+    <div class="go-band"><p>¿Cumplís los requisitos?<span>Pedí el alta para que avancemos.</span></p><a class="btn go" href="alta.html">Pedir el alta</a></div>
   </section>
+</div>
 </div>
 </main>
 
-<style>
-.solicitud{margin-top:40px;background:var(--card);border-top:1px solid var(--line)}
-.alta-top{background:#17785A;color:#fff}
-.alta-top .wrap{padding-block:28px 24px;display:grid;gap:8px}
-.alta-top h2{font-size:clamp(26px,7vw,36px)}
-.alta-top p{color:#DDF2E8;font-weight:300}
-.pasos{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.pasos a{font-size:13px;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:6px 12px;min-height:34px;display:flex;align-items:center}
-.paso{padding-block:28px 8px;display:grid;gap:14px}
-.paso+.paso{border-top:1px solid var(--line)}
-.paso-h{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}
-.paso-h i{width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-style:normal;font-size:15px}
-.paso-h h3{font-size:20px}
-.paso-h p{font-size:14px;color:var(--gray);margin-top:2px}
-.fgrid{display:grid;gap:12px}
-@media (min-width:640px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.fgrid .full{grid-column:1/-1}}
-.field{display:grid;gap:5px;align-content:start}
-.field label{font-size:14px;color:var(--gray)}
-.field input,.field select{min-height:48px;border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:16px;background:var(--card);width:100%}
-.field input:focus,.field select:focus{outline:2px solid var(--petrol);outline-offset:0;border-color:var(--petrol)}
-.field input[aria-invalid=true],.field select[aria-invalid=true]{border-color:#C0392B}
-.warn{font-size:12.5px;color:var(--orange)}
-.warn:empty{display:none}
-/* Unidades */
-.unit-list{display:grid;gap:10px}
-.unit{background:var(--bg);border-radius:var(--r);padding:14px;display:grid;gap:10px}
-.unit-h{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.unit-h b{font-weight:500}
-.unit-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-@media (min-width:640px){.unit-g{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.unit-g .field input,.unit-g .field select{background:var(--card)}
-.x{border:0;background:transparent;color:var(--gray);cursor:pointer;font-size:14px;min-height:36px;padding:0 6px;text-decoration:underline}
-.add{border:1.5px dashed var(--petrol);background:transparent;color:var(--petrol);border-radius:10px;min-height:48px;cursor:pointer;font-size:15px;width:100%}
-.ugroup{display:grid;gap:10px}
-.ugroup h4{font-size:16px}
-/* Checklist */
-.cl-g{display:grid;gap:8px}
-.cl-g+.cl-g{margin-top:10px}
-.cl-g h4{font-size:16px;display:flex;justify-content:space-between;gap:10px;align-items:center}
-.cl-g h4 small{font-size:13px;color:var(--gray);font-weight:400;font-variant-numeric:tabular-nums}
-.cl{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:var(--r)}
-.cl li{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:11px 14px;align-items:start}
-.cl li+li{border-top:1px solid var(--line)}
-.cl input[type=checkbox]{width:24px;height:24px;margin:0;accent-color:#17785A}
-.cl label{font-size:15px;line-height:1.4;cursor:pointer}
-.cl .tag{margin-top:4px}
-.att{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
-.att label.up{font-size:13.5px;color:var(--petrol);border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer;min-height:36px;display:inline-flex;align-items:center;gap:6px}
-.att input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
-.file{font-size:12.5px;background:var(--green-soft);color:var(--green);border-radius:999px;padding:4px 6px 4px 10px;display:inline-flex;align-items:center;gap:4px;max-width:100%}
-.file span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:180px}
-.file button{border:0;background:transparent;color:inherit;cursor:pointer;font-size:15px;line-height:1;padding:2px 4px}
-.resumen{background:var(--bg);border-radius:var(--r);padding:14px;display:grid;gap:8px}
-.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--green);width:0;transition:width .3s}
-.consent{display:grid;grid-template-columns:24px 1fr;gap:10px;font-size:14px;color:var(--gray);align-items:start}
-.consent input{width:22px;height:22px;margin:1px 0 0;accent-color:#17785A}
-.hp{position:absolute;left:-9999px}
-.msg{border-radius:var(--r);padding:14px 16px;font-size:15px}
-.msg.ok{background:var(--green-soft);color:var(--green)}
-.msg.err{background:var(--orange-soft);color:var(--orange)}
-.msg[hidden]{display:none}
-.small{font-size:13px;color:var(--gray)}
-</style>
-<section class="solicitud" id="alta">
-  <div class="alta-top">
-    <div class="wrap">
-      <h2>Solicitud de alta</h2>
-      <p>Si cumplís los requisitos, completá esta solicitud para que avancemos. El área documental de SIXCO revisa la información y te contacta.</p>
-      <nav class="pasos" aria-label="Pasos de la solicitud"><a href="#paso1">1 · Empresa</a><a href="#paso2">2 · Unidades</a><a href="#paso3">3 · Enviar</a></nav>
-    </div>
-  </div>
-  <form class="wrap" id="form" novalidate>
-
-    <div class="paso" id="paso1">
-      <div class="paso-h"><i>1</i><div><h3>Datos de la empresa</h3></div></div>
-      <div class="fgrid">
-        <div class="field full"><label for="razon">Razón social</label><input id="razon" name="razonSocial" autocomplete="organization" required></div>
-        <div class="field"><label for="cuit">CUIT</label><input id="cuit" name="cuit" inputmode="numeric" placeholder="30-12345678-9" required></div>
-        <div class="field"><label for="pais">País</label><input id="pais" name="pais" value="Argentina" autocomplete="country-name" required></div>
-        <div class="field full"><label for="dir">Dirección</label><input id="dir" name="direccion" autocomplete="street-address" required></div>
-        <div class="field"><label for="prov">Provincia</label><select id="prov" name="provincia" required><option value="">Elegí una provincia</option></select></div>
-        <div class="field"><label for="loc">Localidad</label><input id="loc" name="localidad" autocomplete="address-level2" required></div>
-        <div class="field"><label for="cp">Código postal</label><input id="cp" name="codigoPostal" autocomplete="postal-code" required></div>
-        <div class="field"><label for="tel">Teléfono</label><input id="tel" name="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ej: 11 2345-6789" required></div>
-        <div class="field"><label for="ref">Nombre del referente</label><input id="ref" name="referente" autocomplete="name" required></div>
-        <div class="field"><label for="mail">Email del referente</label><input id="mail" name="emailReferente" type="email" inputmode="email" autocomplete="email" required></div>
-      </div>
-    </div>
-
-    <div class="paso" id="paso2">
-      <div class="paso-h"><i>2</i><div><h3>Unidades que querés sumar</h3><p>Agregá todas las que necesites.</p></div></div>
-      <div class="ugroup"><h4>Tractores</h4><div class="unit-list" id="trList"></div><button class="add" type="button" data-add="tr">+ Agregar tractor</button></div>
-      <div class="ugroup"><h4>Enganches</h4><div class="unit-list" id="enList"></div><button class="add" type="button" data-add="en">+ Agregar enganche</button></div>
-    </div>
-
-    <div class="paso" id="paso3">
-      <div class="paso-h"><i>3</i><div><h3>Revisá y enviá</h3></div></div>
-      <input class="hp" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <label class="consent"><input type="checkbox" id="ok" required><span>Acepto que SIXCO use estos datos para contactarme y gestionar el alta como subcontratista de la Operación YPF.</span></label>
-      <div class="msg err" id="formErr" hidden></div>
-      <div><button class="btn go" type="submit" id="send">Enviar solicitud de alta</button></div>
-    </div>
-  </form>
-  <div class="wrap"><div class="msg ok" id="sent" hidden style="margin-block:24px"></div></div>
-</section>
 
 <style>
 .contacto{display:grid;gap:10px}
@@ -501,10 +414,10 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const YEAR=new Date().getFullYear();
 
-$("#sat").innerHTML=SAT.map(x=>`<li>${esc(x)}</li>`).join("");
-$("#satSum").textContent=`Ver los ${SAT.length} prestadores homologados`;
-$("#prov").insertAdjacentHTML("beforeend",PROV.map(p=>`<option>${esc(p)}</option>`).join(""));
+if($("#sat")){$("#sat").innerHTML=SAT.map(x=>`<li>${esc(x)}</li>`).join("");$("#satSum").textContent=`Ver los ${SAT.length} prestadores homologados`;}
+if($("#prov"))$("#prov").insertAdjacentHTML("beforeend",PROV.map(p=>`<option>${esc(p)}</option>`).join(""));
 $$("[data-wa]").forEach(a=>a.href=`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(CONFIG.mensaje)}`);
+$$("[data-wa-doc]").forEach(a=>a.href=`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent("Hola, necesito la One Page para la afectación de unidades a la Operación YPF.")}`);
 
 /* ---- Unidades repetibles ---- */
 let uid=0;
@@ -521,7 +434,7 @@ const unitHTML=(k,n)=>{const i=++uid;return k==="tr"
    <div class="field"><label for="u${i}a">Año</label><input id="u${i}a" data-f="anio" type="number" inputmode="numeric" min="1980" max="${YEAR+1}" placeholder="Ej: 2020"><span class="warn" data-w="a"></span></div></div></div>`};
 const renum=()=>["tr","en"].forEach(k=>$$(`#${k}List .unit`).forEach((u,n)=>u.querySelector(".unit-h b").textContent=`${k==="tr"?"Tractor":"Enganche"} ${n+1}`));
 const addUnit=k=>{const L=$(`#${k}List`);L.insertAdjacentHTML("beforeend",unitHTML(k,L.children.length+1));};
-addUnit("tr");addUnit("en");
+if($("#trList")){addUnit("tr");addUnit("en");}
 document.addEventListener("click",e=>{
   const a=e.target.closest("[data-add]");if(a){addUnit(a.dataset.add);const L=$(`#${a.dataset.add}List`);L.lastElementChild.querySelector("input").focus();return}
   const d=e.target.closest("[data-del]");if(d){d.closest(".unit").remove();renum();return}
@@ -537,6 +450,7 @@ document.addEventListener("input",e=>{
 
 /* ---- Envío ---- */
 const form=$("#form"),err=$("#formErr");
+if(form){
 const cuitOk=c=>{const d=c.replace(/\D/g,"");if(d.length!==11)return false;const m=[5,4,3,2,7,6,5,4,3,2];let s=0;for(let i=0;i<10;i++)s+=+d[i]*m[i];let v=11-s%11;v=v===11?0:v===10?9:v;return v===+d[10]};
 $("#cuit").addEventListener("blur",e=>{const d=e.target.value.replace(/\D/g,"");if(d.length===11)e.target.value=`${d.slice(0,2)}-${d.slice(2,10)}-${d.slice(10)}`});
 const units=k=>$$(`#${k}List .unit`).map(u=>Object.fromEntries([...u.querySelectorAll("[data-f]")].map(i=>[i.dataset.f,i.value.trim()]))).filter(x=>x.dominio||x.anio||x.potencia||x.capacidad);
@@ -566,8 +480,9 @@ form.addEventListener("submit",async e=>{
   }catch(x){err.textContent="No pudimos enviar la solicitud. Revisá tu conexión y probá de nuevo.";err.hidden=false;btn.disabled=false;btn.textContent="Enviar solicitud de alta"}
 });
 
+}
 /* ---- Menú: sección activa ---- */
-const nav=$("#nav"),links=[...nav.querySelectorAll("a")],secs=links.map(l=>document.querySelector(l.getAttribute("href")));
+const nav=$("#nav"),links=[...nav.querySelectorAll("a")],secs=links.map(l=>{const h=l.getAttribute("href");return h.startsWith("#")?document.querySelector(h):null});
 let cur=null,raf;
 const pick=()=>{const y=$(".head").getBoundingClientRect().bottom+60;let id=null;secs.forEach(s=>{if(s&&s.getBoundingClientRect().top<=y)id=s.id});
   if(id===cur)return;cur=id;links.forEach(l=>{const h=l.getAttribute("href")==="#"+id;l.classList.toggle("on",h&&!l.classList.contains("alta"));if(h&&nav.scrollWidth>nav.clientWidth+2)nav.scrollTo({left:l.offsetLeft-16,behavior:"smooth"})})};
