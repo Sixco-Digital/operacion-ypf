@@ -26,6 +26,17 @@ button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:3px solid #5DB7CC;outline-offset:2px;border-radius:6px}
 .wrap{max-width:860px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px))}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+/* Animaciones */
+.hero{position:relative;overflow:hidden}
+.hero .wrap{position:relative;z-index:1}
+.hero::before{content:"";position:absolute;inset:-40%;background:radial-gradient(closest-side,rgba(93,183,204,.28),transparent 70%) 20% 30%/60% 60% no-repeat,radial-gradient(closest-side,rgba(23,120,90,.30),transparent 70%) 80% 70%/55% 55% no-repeat;animation:drift 18s ease-in-out infinite alternate}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 40px,transparent 40px 72px);background-size:72px 6px;animation:road 2.4s linear infinite}
+@keyframes drift{from{transform:translate(-4%,-3%) rotate(0)}to{transform:translate(4%,3%) rotate(8deg)}}
+@keyframes road{from{background-position:0 0}to{background-position:-72px 0}}
+.js-anim .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.js-anim .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.hero::before,.hero::after{animation:none}.js-anim .rv{opacity:1;transform:none}}
+
 </style>
 </head>
 <body>
@@ -102,7 +113,7 @@ button,input,select{font:inherit;color:inherit}
 .band.green{background:var(--green-soft)}
 .band.white .list{background:var(--bg)}
 .band.white .eng-c{background:var(--bg)}
-.hys-c{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.hys-c{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:14px 28px;width:fit-content;max-width:100%}
 .hys-c b{display:block;font-weight:500;font-size:16px}
 .hys-c .dato{font-size:15px;font-variant-numeric:tabular-nums}
 .hys-c .small{display:block;font-size:13px;color:var(--gray)}
@@ -311,6 +322,17 @@ button,input,select{font:inherit;color:inherit}
 .mens .card{border:1px solid light-dark(#F6D7C3,#4A2E1C)}
 .mens h3{font-size:16px;margin-bottom:8px;color:var(--orange)}
 .mens ul{margin:0;padding-left:18px;display:grid;gap:5px;font-size:14.5px;color:var(--ink)}
+.go-cta{position:relative;overflow:hidden;background:linear-gradient(120deg,#17785A,#00566C);color:#fff}
+.go-cta::before{content:"";position:absolute;inset:-50%;background:radial-gradient(closest-side,rgba(143,224,184,.35),transparent 70%) 75% 40%/50% 50% no-repeat;animation:drift 14s ease-in-out infinite alternate}
+.go-in{position:relative;padding-block:44px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.go-k{font-size:13px;color:#BFE6D3}
+.go-cta h2{font-size:clamp(26px,7vw,38px);line-height:1.1;margin-top:4px}
+.go-s{color:#DDF2E8;font-weight:300;margin-top:8px;max-width:46ch}
+.go-btn{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#17785A;text-decoration:none;font-size:17px;font-weight:600;padding:16px 26px;border-radius:12px;min-height:56px;box-shadow:0 10px 24px rgba(0,0,0,.18);transition:transform .2s,box-shadow .2s}
+.go-btn svg{transition:transform .2s}
+.go-btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(0,0,0,.24)}
+.go-btn:hover svg{transform:translateX(4px)}
+@media (max-width:600px){.go-btn{width:100%;justify-content:center}}
 .go-band{background:var(--green-soft);border:1px solid var(--green);border-radius:var(--r);padding:18px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
 .go-band p{font-size:17px;font-weight:500}
 .go-band span{display:block;font-size:14px;color:var(--gray);font-weight:400;margin-top:2px}
@@ -356,18 +378,19 @@ button,input,select{font:inherit;color:inherit}
       </div>
     </div>
     <div class="hys-c">
-      <div><span class="small">Consultas de Higiene y Seguridad</span><b>Majo · HYS SIXCO</b><span class="dato">+54 9 11 3814-7785</span></div>
-      <a class="btn wa" href="https://wa.me/5491138147785?text=Hola%20Majo%2C%20tengo%20una%20consulta%20de%20Higiene%20y%20Seguridad%20sobre%20la%20Operaci%C3%B3n%20YPF." target="_blank" rel="noopener">Escribir por WhatsApp</a>
+      <div><span class="small">Consultas de Higiene y Seguridad</span><b>María José Damiani · HYS SIXCO</b><span class="dato">+54 9 11 3814-7785</span></div>
+      <a class="btn wa" href="https://wa.me/5491138147785?text=Hola%20Mar%C3%ADa%20Jos%C3%A9%2C%20tengo%20una%20consulta%20de%20Higiene%20y%20Seguridad%20sobre%20la%20Operaci%C3%B3n%20YPF." target="_blank" rel="noopener">Escribir por WhatsApp</a>
     </div>
   </div>
 </div>
 
-<div class="band white" style="padding-top:28px">
-<div class="wrap">
-  <section class="sec" style="padding-top:0">
-    <div class="go-band"><p>¿Cumplís los requisitos?<span>Pedí el alta para que avancemos.</span></p><a class="btn go" href="alta.html">Pedir el alta</a></div>
-  </section>
-</div>
+<div class="go-cta">
+  <div class="wrap">
+    <div class="go-in">
+      <div><p class="go-k">Último paso</p><h2>¿Cumplís los requisitos?</h2><p class="go-s">Completá la solicitud de alta y el área documental de SIXCO te contacta para avanzar.</p></div>
+      <a class="go-btn" href="alta.html">Pedir el alta <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
 </div>
 </main>
 
@@ -480,6 +503,15 @@ form.addEventListener("submit",async e=>{
   }catch(x){err.textContent="No pudimos enviar la solicitud. Revisá tu conexión y probá de nuevo.";err.hidden=false;btn.disabled=false;btn.textContent="Enviar solicitud de alta"}
 });
 
+}
+
+/* ---- Animaciones al aparecer ---- */
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window){
+  const els=$$(".block-t,.sec-head,.common,.alerta,.eng-c,.list,.mens .card,.hys-c,.go-cta,.paso,.contacto .card");
+  els.forEach((el,i)=>{el.classList.add("rv");el.style.transitionDelay=(i%3)*70+"ms"});
+  document.documentElement.classList.add("js-anim");
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}}),{rootMargin:"0px 0px -8% 0px"});
+  els.forEach(el=>io.observe(el));
 }
 /* ---- Menú: sección activa ---- */
 const nav=$("#nav"),links=[...nav.querySelectorAll("a")],secs=links.map(l=>{const h=l.getAttribute("href");return h.startsWith("#")?document.querySelector(h):null});
