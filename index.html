@@ -48,7 +48,7 @@ button,input,select{font:inherit;color:inherit}
 <style>
 .head{position:sticky;top:0;z-index:40;background:#fff;box-shadow:0 1px 0 #DDE4E7;padding-top:env(safe-area-inset-top,0px)}
 .head-row{display:flex;align-items:center;gap:16px;padding-block:12px}
-.brand{display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:14px;flex:none}.brand img{flex:none;object-fit:contain;max-width:none}
 .brand .sx{height:48px;width:auto}
 .brand .sep{width:1px;height:30px;background:#DDE4E7}
 .brand .ypf{height:30px;width:auto;border-radius:4px}
@@ -57,7 +57,7 @@ button,input,select{font:inherit;color:inherit}
 .head-btn.ghost{background:#E6F1F4;color:#00566C}
 .head-btn small,.btn.ghost small{font-size:.85em;font-weight:400;opacity:.9;margin-left:4px}
 @media (max-width:900px){.head-tag{display:none}}
-@media (max-width:560px){.head-btn{display:block;font-size:12.5px;padding:7px 14px;line-height:1.25;white-space:normal;text-align:center;max-width:200px}.head-btn small,.btn.ghost small{display:block;margin:2px 0 0}.btn.ghost{display:block;text-align:center}.head-btn{margin-left:auto}.brand .sx{height:42px}.brand .ypf{height:26px}}
+@media (max-width:560px){.head-btn{font-size:12.5px;padding:6px 14px;min-height:32px;line-height:1.2}.head-btn .full,.head-btn small{display:none}.head-btn small.m,.btn.ghost small{display:block;margin:2px 0 0}.brand{gap:10px}.btn.ghost{display:block;text-align:center}.head-btn{margin-left:auto}.brand .sx{height:42px}.brand .ypf{height:26px}}
 .nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 16px 10px;margin-inline:-16px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}
 .nav::-webkit-scrollbar{display:none}
 .nav a{flex:none;text-decoration:none;font-size:13px;color:#00566C;background:#E6F1F4;padding:7px 12px;border-radius:999px;min-height:34px;display:flex;align-items:center;white-space:nowrap}
@@ -69,11 +69,11 @@ button,input,select{font:inherit;color:inherit}
   <div class="wrap">
     <div class="head-row">
       <div class="brand">
-        <img class="sx" src="assets/logo-sixco.png" alt="SIXCO" width="78" height="34">
+        <img class="sx" src="assets/logo-sixco.png" alt="SIXCO" width="900" height="393">
         <span class="sep" aria-hidden="true"></span>
-        <img class="ypf" src="assets/logo-ypf.png" alt="YPF" width="73" height="28">
+        <img class="ypf" src="assets/logo-ypf.png" alt="YPF" width="480" height="184">
       </div>
-      <a class="head-btn" href="alta.html">Pedir el alta como subcontratista <small>(solo nuevas empresas)</small></a>
+      <a class="head-btn" href="alta.html">Pedir el alta<span class="full">&nbsp;como subcontratista</span>&nbsp;<small>(solo nuevas empresas)</small></a>
     </div>
   </div>
 </header>
