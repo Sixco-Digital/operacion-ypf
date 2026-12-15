@@ -41,6 +41,7 @@ button,input,select{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){.hero::before,.hero::after{animation:none}.js-anim .rv{opacity:1;transform:none}}
 
 </style>
+<script>try{if(!localStorage.getItem("sixco-ypf-visita"))document.documentElement.classList.add("locked")}catch(e){document.documentElement.classList.add("locked")}</script>
 </head>
 <body>
 
@@ -102,6 +103,22 @@ button,input,select{font:inherit;color:inherit}
     <div class="cta"><a class="btn light" href="#requisitos">Ver requisitos</a><a class="btn ghost" href="alta.html">Pedir el alta como subcontratista <small>(solo nuevas empresas)</small></a></div>
   </div>
 </section>
+<section id="gate" class="gate" aria-labelledby="gateT">
+  <div class="wrap">
+    <form class="gate-c" id="gateForm" novalidate>
+      <img src="assets/favicon-512.png" alt="" class="gate-ic" width="56" height="56">
+      <h2 id="gateT">Para ver los requisitos, contanos quién sos</h2>
+      <p>Así el área documental puede acompañarte si tenés dudas. Te lo pedimos una sola vez.</p>
+      <div class="gate-f">
+        <div class="field"><label for="gEmp">Nombre de la empresa</label><input id="gEmp" autocomplete="organization" required></div>
+        <div class="field"><label for="gTel">Teléfono</label><input id="gTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ej: 11 2345-6789" required></div>
+      </div>
+      <p class="gate-err" id="gateErr" hidden></p>
+      <button class="gate-btn" type="submit">Ver los requisitos</button>
+    </form>
+  </div>
+</section>
+
 
 <style>
 .band{padding-block:8px 40px;border-top:1px solid var(--line)}
@@ -518,6 +535,24 @@ footer b{font-weight:500;color:#fff;font-size:15px}
 .band.orange{background:linear-gradient(180deg,light-dark(#FCE6D8,#2A1C12) 0%,light-dark(#FFF7F2,#1E150E) 100%)}
 .band.green{background:linear-gradient(180deg,light-dark(#DCEFE6,#12322A) 0%,light-dark(#F3FAF6,#0E1F1A) 100%)}
 .band.steps{background:var(--grad);color:#fff;border-top:0}
+
+/* Acceso */
+.gate{display:none}
+html.locked .gate{display:block;padding:36px 0 56px;background:linear-gradient(180deg,light-dark(#DDEDF2,#13313A),light-dark(#F4F6F7,#0E1619))}
+html.locked .band,html.locked .go-cta{display:none!important}
+.gate-c{max-width:560px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 22px;display:grid;gap:12px;box-shadow:0 14px 40px rgba(0,86,108,.12);text-align:center}
+.gate-ic{justify-self:center;width:56px;height:auto}
+.gate-c h2{font-size:clamp(20px,5.6vw,25px);color:var(--deep)}
+.gate-c>p{color:var(--gray);font-size:14.5px}
+.gate-f{display:grid;gap:12px;text-align:left;margin-top:4px}
+.gate .field{display:grid;gap:5px}
+.gate .field label{font-size:14px;color:var(--gray)}
+.gate .field input{min-height:48px;border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:16px;background:var(--card);width:100%;color:var(--ink)}
+.gate .field input:focus{outline:2px solid var(--petrol);border-color:var(--petrol)}
+.gate .field input[aria-invalid=true]{border-color:#C0392B}
+.gate-err{color:#C0392B;font-size:14px}
+.gate-btn{min-height:52px;border:0;border-radius:12px;background:var(--grad);color:#fff;font:inherit;font-size:16px;font-weight:500;cursor:pointer;box-shadow:0 8px 20px rgba(0,86,108,.25)}
+.gate-btn[disabled]{opacity:.7}
 .hero{background:var(--grad)!important}
 .hero-iso{position:absolute;right:-6%;top:50%;transform:translateY(-50%);width:min(62%,620px);opacity:.13;pointer-events:none;z-index:0}
 @media (max-width:600px){.hero-iso{width:110%;right:-30%;top:62%;opacity:.12}}
@@ -681,6 +716,27 @@ form.addEventListener("submit",async e=>{
 }
 
 
+
+/* ---- Acceso (empresa + teléfono) ---- */
+const gf=$("#gateForm");
+if(gf){
+  ["#gEmp","#gTel"].forEach(id=>$(id).addEventListener("input",e=>{e.target.removeAttribute("aria-invalid");$("#gateErr").hidden=true}));
+  $$('a[href="#requisitos"]').forEach(a=>a.addEventListener("click",e=>{if(document.documentElement.classList.contains("locked")){e.preventDefault();$("#gate").scrollIntoView({behavior:"smooth"});setTimeout(()=>$("#gEmp").focus(),400)}}));
+  gf.addEventListener("submit",e=>{
+    e.preventDefault();
+    const emp=$("#gEmp"),tel=$("#gTel"),er=$("#gateErr");
+    const okE=emp.value.trim().length>=2,okT=tel.value.replace(/\D/g,"").length>=8;
+    emp.setAttribute("aria-invalid",!okE);tel.setAttribute("aria-invalid",!okT);
+    if(!okE||!okT){er.textContent=!okE?"Escribí el nombre de tu empresa.":"Revisá el teléfono: tiene que tener al menos 8 números.";er.hidden=false;(okE?tel:emp).focus();return}
+    er.hidden=true;
+    const v={empresa:emp.value.trim(),telefono:tel.value.trim()};
+    try{localStorage.setItem("sixco-ypf-visita",JSON.stringify(v))}catch(x){}
+    if(CONFIG.endpoint)fetch(CONFIG.endpoint,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({tipo:"visita",...v,pagina:location.href})}).catch(()=>{});
+    document.documentElement.classList.remove("locked");
+    $$(".rv").forEach(el=>el.classList.add("in"));
+    setTimeout(()=>{const t=$("#requisitos");if(t)t.scrollIntoView({behavior:"smooth"})},60);
+  });
+}
 /* ---- Animaciones al aparecer ---- */
 if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window){
   const els=$$(".block-t,.sec-head,.common,.alerta,.eng-c,.list,.mens .card,.hys-c,.go-cta,.paso,.contacto .card");

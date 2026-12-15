@@ -355,6 +355,7 @@ const unitHTML=(k,n)=>{const i=++uid;return k==="tr"
 const renum=()=>["tr","en"].forEach(k=>$$(`#${k}List .unit`).forEach((u,n)=>u.querySelector(".unit-h b").textContent=`${k==="tr"?"Tractor":"Enganche"} ${n+1}`));
 const addUnit=k=>{const L=$(`#${k}List`);L.insertAdjacentHTML("beforeend",unitHTML(k,L.children.length+1));};
 if($("#trList")){addUnit("tr");addUnit("en");}
+try{const v=JSON.parse(localStorage.getItem("sixco-ypf-visita")||"null");if(v){if($("#razon")&&!$("#razon").value)$("#razon").value=v.empresa||"";if($("#tel")&&!$("#tel").value)$("#tel").value=v.telefono||""}}catch(e){}
 document.addEventListener("click",e=>{
   const a=e.target.closest("[data-add]");if(a){addUnit(a.dataset.add);const L=$(`#${a.dataset.add}List`);L.lastElementChild.querySelector("input").focus();return}
   const d=e.target.closest("[data-del]");if(d){d.closest(".unit").remove();renum();return}

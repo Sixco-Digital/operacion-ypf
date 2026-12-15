@@ -2,6 +2,7 @@
  * SIXCO · Operación YPF — Receptor de solicitudes de alta
  * Cada envío de la landing agrega una fila en "Solicitudes", una fila por unidad en "Unidades"
  * y manda un email con los datos al área documental.
+ * Las visitas a la landing (empresa + teléfono) se registran en la pestaña "Visitas".
  */
 const AVISAR_A = 'documentacion@sixco.com.ar'; // Para sumar destinatarios: 'a@sixco.com.ar,b@sixco.com.ar'
 const ASUNTO = 'YPF - Pedido de alta nuevo transporte';
@@ -45,6 +46,12 @@ function doPost(e) {
     const d = JSON.parse(e.postData.contents);
     const ss = SpreadsheetApp.getActiveSpreadsheet();
     const fecha = new Date();
+
+    // Visitas a la landing (acceso con empresa + teléfono): solo se registran, sin email
+    if (d.tipo === 'visita') {
+      hoja_(ss, 'Visitas', ['Fecha', 'Empresa', 'Teléfono', 'Página']).appendRow([fecha, d.empresa, d.telefono, d.pagina]);
+      return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
+    }
     const tr = d.tractores || [], en = d.enganches || [];
 
     // Solicitudes
