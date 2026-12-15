@@ -269,7 +269,7 @@ button,input,select{font:inherit;color:inherit}
         <div class="field"><label for="prov">Provincia</label><select id="prov" name="provincia" required><option value="">Elegí una provincia</option></select></div>
         <div class="field"><label for="loc">Localidad</label><input id="loc" name="localidad" autocomplete="address-level2" required></div>
         <div class="field"><label for="cp">Código postal</label><input id="cp" name="codigoPostal" autocomplete="postal-code" required></div>
-        <div class="field"><label for="tel">Teléfono</label><input id="tel" name="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ej: 11 2345-6789" required></div>
+        <div class="field"><label for="tel">Teléfono</label><input id="tel" name="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="Con código de área, ej: 11 4789-2216" required></div>
         <div class="field"><label for="ref">Nombre del referente</label><input id="ref" name="referente" autocomplete="name" required></div>
         <div class="field"><label for="mail">Email del referente</label><input id="mail" name="emailReferente" type="email" inputmode="email" autocomplete="email" required></div>
       </div>
@@ -374,6 +374,17 @@ const form=$("#form"),err=$("#formErr");
 if(form){
 const cuitOk=c=>{const d=c.replace(/\D/g,"");if(d.length!==11)return false;const m=[5,4,3,2,7,6,5,4,3,2];let s=0;for(let i=0;i<10;i++)s+=+d[i]*m[i];let v=11-s%11;v=v===11?0:v===10?9:v;return v===+d[10]};
 $("#cuit").addEventListener("blur",e=>{const d=e.target.value.replace(/\D/g,"");if(d.length===11)e.target.value=`${d.slice(0,2)}-${d.slice(2,10)}-${d.slice(10)}`});
+const telAR=s=>{let d=String(s||"").replace(/\D/g,"");
+  if(d.startsWith("54"))d=d.slice(2);if(d.length===11&&d[0]==="9")d=d.slice(1);if(d[0]==="0")d=d.slice(1);
+  if(d.length===12){for(const n of[2,3,4]){if(d.slice(n,n+2)==="15"){d=d.slice(0,n)+d.slice(n+2);break}}}
+  if(d.length!==10||!/^(11|[23])/.test(d))return null;
+  const sub=d.slice(-8),asc="01234567890123456789",desc="98765432109876543210";
+  if(new Set(d).size<=3||/(\d)\1{5}/.test(d))return null;
+  if(asc.includes(sub.slice(-6))||desc.includes(sub.slice(-6))||asc.includes(d.slice(0,7))||desc.includes(d.slice(0,7)))return null;
+  return d};
+const empOk=s=>{const t=String(s||"").trim().toLowerCase();
+  if(t.length<2||!/[a-záéíóúñü]/.test(t)||new Set(t.replace(/[^a-z0-9áéíóúñü]/g,"")).size<2)return false;
+  return !/^(test|testing|prueba|asd\w*|qwe\w*|xxx+|aaa+|abc|nada|ninguna?|no|empresa|sin empresa|na|n\/a|-+|\.+)$/.test(t)};
 const units=k=>$$(`#${k}List .unit`).map(u=>Object.fromEntries([...u.querySelectorAll("[data-f]")].map(i=>[i.dataset.f,i.value.trim()]))).filter(x=>x.dominio||x.anio||x.potencia||x.capacidad);
 form.addEventListener("submit",async e=>{
   e.preventDefault();err.hidden=true;
@@ -381,11 +392,13 @@ form.addEventListener("submit",async e=>{
   form.querySelectorAll("#paso1 [required],#ok").forEach(i=>{
     let ok=i.type==="checkbox"?i.checked:i.value.trim()!=="";
     if(ok&&i.id==="cuit")ok=cuitOk(i.value);
+    if(ok&&i.id==="tel"&&/argentin/i.test(($("#pais")||{}).value||"Argentina"))ok=!!telAR(i.value);
+    if(ok&&i.id==="razon")ok=empOk(i.value);
     if(ok&&i.type==="email")ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(i.value.trim());
     i.setAttribute("aria-invalid",!ok);if(!ok)bad.push(i);
   });
   if(bad.length){
-    err.textContent=bad.length===1&&bad[0].id==="ok"?"Para enviar, aceptá el uso de tus datos.":bad.some(i=>i.id==="cuit")&&$("#cuit").value.trim()?"Revisá el CUIT: tiene que tener 11 números válidos.":"Completá los datos de la empresa marcados en rojo.";
+    err.textContent=bad.length===1&&bad[0].id==="ok"?"Para enviar, aceptá el uso de tus datos.":bad.some(i=>i.id==="cuit")&&$("#cuit").value.trim()?"Revisá el CUIT: tiene que tener 11 números válidos.":bad.some(i=>i.id==="tel")&&$("#tel").value.trim()?"Revisá el teléfono: ingresá un número de Argentina con código de área (ej: 11 4789-2216).":"Completá los datos de la empresa marcados en rojo.";
     err.hidden=false;bad[0].focus();return;
   }
   if(form.web.value)return;

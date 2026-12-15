@@ -111,7 +111,7 @@ button,input,select{font:inherit;color:inherit}
       <p>Así el área documental puede acompañarte si tenés dudas. Te lo pedimos una sola vez.</p>
       <div class="gate-f">
         <div class="field"><label for="gEmp">Nombre de la empresa</label><input id="gEmp" autocomplete="organization" required></div>
-        <div class="field"><label for="gTel">Teléfono</label><input id="gTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ej: 11 2345-6789" required></div>
+        <div class="field"><label for="gTel">Teléfono</label><input id="gTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="Con código de área, ej: 11 4789-2216" required></div>
       </div>
       <p class="gate-err" id="gateErr" hidden></p>
       <button class="gate-btn" type="submit">Ver los requisitos</button>
@@ -718,6 +718,18 @@ form.addEventListener("submit",async e=>{
 
 
 /* ---- Acceso (empresa + teléfono) ---- */
+const telAR=s=>{let d=String(s||"").replace(/\D/g,"");
+  if(d.startsWith("54"))d=d.slice(2);if(d.length===11&&d[0]==="9")d=d.slice(1);if(d[0]==="0")d=d.slice(1);
+  if(d.length===12){for(const n of[2,3,4]){if(d.slice(n,n+2)==="15"){d=d.slice(0,n)+d.slice(n+2);break}}}
+  if(d.length!==10||!/^(11|[23])/.test(d))return null;
+  const sub=d.slice(-8),asc="01234567890123456789",desc="98765432109876543210";
+  if(new Set(d).size<=3||/(\d)\1{5}/.test(d))return null;
+  if(asc.includes(sub.slice(-6))||desc.includes(sub.slice(-6))||asc.includes(d.slice(0,7))||desc.includes(d.slice(0,7)))return null;
+  return d};
+const empOk=s=>{const t=String(s||"").trim().toLowerCase();
+  if(t.length<2||!/[a-záéíóúñü]/.test(t)||new Set(t.replace(/[^a-z0-9áéíóúñü]/g,"")).size<2)return false;
+  return !/^(test|testing|prueba|asd\w*|qwe\w*|xxx+|aaa+|abc|nada|ninguna?|no|empresa|sin empresa|na|n\/a|-+|\.+)$/.test(t)};
+
 const gf=$("#gateForm");
 if(gf){
   ["#gEmp","#gTel"].forEach(id=>$(id).addEventListener("input",e=>{e.target.removeAttribute("aria-invalid");$("#gateErr").hidden=true}));
@@ -725,11 +737,11 @@ if(gf){
   gf.addEventListener("submit",e=>{
     e.preventDefault();
     const emp=$("#gEmp"),tel=$("#gTel"),er=$("#gateErr");
-    const okE=emp.value.trim().length>=2,okT=tel.value.replace(/\D/g,"").length>=8;
+    const okE=empOk(emp.value),nT=telAR(tel.value),okT=!!nT;
     emp.setAttribute("aria-invalid",!okE);tel.setAttribute("aria-invalid",!okT);
-    if(!okE||!okT){er.textContent=!okE?"Escribí el nombre de tu empresa.":"Revisá el teléfono: tiene que tener al menos 8 números.";er.hidden=false;(okE?tel:emp).focus();return}
+    if(!okE||!okT){er.textContent=!okE?"Escribí el nombre real de tu empresa.":"Revisá el teléfono: ingresá un número de Argentina con código de área (ej: 11 4789-2216 o 351 587-2914).";er.hidden=false;(okE?tel:emp).focus();return}
     er.hidden=true;
-    const v={empresa:emp.value.trim(),telefono:tel.value.trim()};
+    const v={empresa:emp.value.trim(),telefono:"+54 "+nT};
     try{localStorage.setItem("sixco-ypf-visita",JSON.stringify(v))}catch(x){}
     if(CONFIG.endpoint)fetch(CONFIG.endpoint,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({tipo:"visita",...v,pagina:location.href})}).catch(()=>{});
     document.documentElement.classList.remove("locked");
