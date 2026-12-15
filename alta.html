@@ -8,6 +8,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="claude:search" content="Formulario de solicitud de alta para empresas de transporte que quieren sumarse como subcontratistas de SIXCO en la Operación YPF. Se cargan datos de la empresa y, opcionalmente, tractores y enganches. Diseño en verde y azul petróleo con tipografía Montserrat.">
 <meta name="description" content="Todo lo que necesitás para darte de alta como subcontratista de SIXCO en la Operación YPF.">
+<meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#00566C">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -185,6 +186,8 @@ button,input,select{font:inherit;color:inherit}
 .alta-top{position:relative;overflow:hidden;background:linear-gradient(120deg,#00566C 0%,#00728F 55%,#3FA3BD 100%);color:#fff}
 .alta-top::after{content:"";position:absolute;inset:-50%;background:radial-gradient(closest-side,rgba(93,183,204,.35),transparent 70%) 85% 30%/45% 45% no-repeat;animation:drift 16s ease-in-out infinite alternate}
 .alta-top .wrap{position:relative;z-index:1}
+.hero-iso{position:absolute;right:-4%;top:50%;transform:translateY(-50%);width:min(45%,460px);opacity:.13;pointer-events:none;z-index:0}
+@media (max-width:600px){.hero-iso{width:80%;right:-25%;opacity:.1}}
 .alta-top .wrap{padding-block:28px 24px;display:grid;gap:8px}
 .alta-top h2{font-size:clamp(26px,7vw,36px)}
 .alta-top p{color:#D7EAEF;font-weight:300}
@@ -247,7 +250,7 @@ button,input,select{font:inherit;color:inherit}
 .small{font-size:13px;color:var(--gray)}
 </style>
 <section class="solicitud" id="alta">
-  <div class="alta-top">
+  <div class="alta-top"><img class="hero-iso" src="assets/isologo-blanco.png" alt="" aria-hidden="true">
     <div class="wrap">
       <p style="font-size:13px;color:#BFE3EC">SIXCO · Operación YPF</p><h2>Solicitud de alta</h2>
       <p>Si cumplís los requisitos, completá esta solicitud para que avancemos. El área documental de SIXCO revisa la información y te contacta. ¿Todavía no viste los requisitos? <a href="index.html" style="color:#fff">Revisalos acá</a>.</p>
