@@ -545,15 +545,16 @@ footer b{font-weight:500;color:#fff;font-size:15px}
 #flyer .fl-foot b{color:#00566C;font-weight:500}
 /* Impresión / PDF */
 @media print{
-  @page{size:A4;margin:12mm 10mm}
+  @page{size:A4;margin:8mm 8mm}
   html{scroll-behavior:auto}
-  body{background:#fff!important;font-size:11pt}
+  body{background:#fff!important;font-size:11pt;zoom:.76}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .head{position:static;box-shadow:none}
   .head-btn,.fab,.tools,.share,.go-cta,#contacto,.hero .cta,.mini-btn,#flyer,footer,.hys-c{display:none!important}
   .hero{background:#00566C!important}
   .hero::before,.hero::after,.go-cta::before{display:none!important}
-  .hero .wrap{padding-block:16px}
+  .hero .wrap{padding-block:10px;gap:8px}
+  .hero h1{font-size:30px}
   .js-anim .rv{opacity:1!important;transform:none!important}
   /* bandas planas en papel */
   .band,.band.tint,.band.white,.band.gray,.band.orange,.band.green,.band.steps{background:none!important;border:0!important;padding-block:0 6px!important;color:var(--ink)}
@@ -569,11 +570,14 @@ footer b{font-weight:500;color:#fff;font-size:15px}
   .block-t{padding-top:16px;break-after:avoid;page-break-after:avoid}
   .sec-head,.eng-c h3,.okm-h,.cl-g h4{break-after:avoid;page-break-after:avoid}
   .list>li,.okm-c,.okm-2>div,.imp-note,.comp-hys,.mens .card,.common,.st-list li,.done{break-inside:avoid;page-break-inside:avoid}
-  .eng-c,.okm,.eng,.two,.okm-c{break-inside:avoid;page-break-inside:avoid}
+  .eng-c,.eng,.two,.okm,.okm-c{break-inside:avoid;page-break-inside:avoid}
   .band>.wrap>.list{break-inside:auto}
   details summary{display:none!important}
-  .sat{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:4px!important}
-  .sat li{padding:4px 6px!important;font-size:8.5pt!important}
+  .sat{display:grid!important;grid-template-columns:repeat(5,1fr)!important;gap:3px!important}
+  .sat li{padding:3px 6px!important;font-size:8pt!important}
+  .sec{padding-top:10px;gap:8px}
+  .okm-g{padding:10px;gap:8px}
+  .okm-c{padding:10px 12px;gap:6px}
   .two,.eng{grid-template-columns:1fr 1fr!important}
   .okm-2{grid-template-columns:1fr 1fr!important}
   .mens{grid-template-columns:repeat(3,1fr)!important}
@@ -582,7 +586,8 @@ footer b{font-weight:500;color:#fff;font-size:15px}
   .r-t{font-size:10.5pt}
   .mens .card{padding:10px 12px}
   .compromiso{gap:10px}
-  #documentacion,#afectacion,#aval,.done-b{break-before:page;page-break-before:always}
+  #documentacion,#afectacion,#aval{break-before:page;page-break-before:always}
+  .done-b,#mensual{break-before:avoid}
   #empresa{break-before:avoid}
 }
 
