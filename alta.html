@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Solicitud de alta · Operación YPF</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="claude:search" content="Formulario de solicitud de alta para empresas de transporte que quieren sumarse como subcontratistas de SIXCO en la Operación YPF. Se cargan datos de la empresa y, opcionalmente, tractores y enganches. Diseño en verde y azul petróleo con tipografía Montserrat.">
 <meta name="description" content="Todo lo que necesitás para darte de alta como subcontratista de SIXCO en la Operación YPF.">
 <meta name="theme-color" content="#00566C">
@@ -49,7 +51,7 @@ button,input,select{font:inherit;color:inherit}
 .brand .sep{width:1px;height:30px;background:#DDE4E7}
 .brand .ypf{height:30px;width:auto;border-radius:4px}
 .head-tag{margin-left:auto;font-size:13px;color:#5E6062;white-space:nowrap}
-.head-btn{flex:none;text-decoration:none;font-size:14px;font-weight:500;color:#fff;background:#17785A;border-radius:999px;padding:8px 16px;min-height:38px;display:flex;align-items:center;white-space:nowrap}
+.head-btn{flex:none;text-decoration:none;font-size:14px;font-weight:500;color:#fff;background:linear-gradient(120deg,#00566C 0%,#00728F 55%,#3FA3BD 100%);border-radius:999px;padding:8px 16px;min-height:38px;display:flex;align-items:center;white-space:nowrap}
 .head-btn.ghost{background:#E6F1F4;color:#00566C}
 @media (max-width:560px){.head-tag{display:none}.head-btn{margin-left:auto}.brand .sx{height:42px}.brand .ypf{height:26px}}
 .nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 16px 10px;margin-inline:-16px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}
@@ -88,7 +90,7 @@ button,input,select{font:inherit;color:inherit}
 .btn.light{background:#fff;color:#00566C}
 .btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}
 .btn.pri{background:var(--petrol);color:#fff}
-.btn.go{background:#17785A;color:#fff}
+.btn.go{background:linear-gradient(120deg,#00566C 0%,#00728F 55%,#3FA3BD 100%);color:#fff;box-shadow:0 8px 20px rgba(0,86,108,.25)}
 .btn.pri:disabled,.btn.go:disabled{opacity:.55;cursor:default}
 .btn.line{background:transparent;border:1px solid var(--line);color:var(--ink)}
 </style>
@@ -180,17 +182,20 @@ button,input,select{font:inherit;color:inherit}
 
 
 <style>
-.solicitud{margin-top:0;background:var(--card);border-top:1px solid var(--line)}
-.alta-top{background:#17785A;color:#fff}
+.solicitud{margin-top:0;background-image:repeating-linear-gradient(135deg,light-dark(rgba(0,114,143,.03),rgba(255,255,255,.03)) 0 1px,transparent 1px 26px);background-color:var(--card);border-top:1px solid var(--line)}
+.alta-top{position:relative;overflow:hidden;background:linear-gradient(120deg,#00566C 0%,#00728F 55%,#3FA3BD 100%);color:#fff}
+.alta-top::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:40px 40px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 95%);mask-image:linear-gradient(180deg,#000,transparent 95%)}
+.alta-top::after{content:"";position:absolute;inset:-50%;background:radial-gradient(closest-side,rgba(93,183,204,.35),transparent 70%) 85% 30%/45% 45% no-repeat;animation:drift 16s ease-in-out infinite alternate}
+.alta-top .wrap{position:relative;z-index:1}
 .alta-top .wrap{padding-block:28px 24px;display:grid;gap:8px}
 .alta-top h2{font-size:clamp(26px,7vw,36px)}
-.alta-top p{color:#DDF2E8;font-weight:300}
+.alta-top p{color:#D7EAEF;font-weight:300}
 .pasos{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .pasos a{font-size:13px;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:6px 12px;min-height:34px;display:flex;align-items:center}
 .paso{padding-block:28px 8px;display:grid;gap:14px}
 .paso+.paso{border-top:1px solid var(--line)}
 .paso-h{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}
-.paso-h i{width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-style:normal;font-size:15px}
+.paso-h i{width:34px;height:34px;border-radius:50%;background:linear-gradient(120deg,#00566C 0%,#00728F 55%,#3FA3BD 100%);color:#fff;display:grid;place-items:center;font-style:normal;font-size:15px}
 .paso-h h3{font-size:20px}
 .paso-h p{font-size:14px;color:var(--gray);margin-top:2px}
 .fgrid{display:grid;gap:12px}
@@ -235,10 +240,10 @@ button,input,select{font:inherit;color:inherit}
 .bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--green);width:0;transition:width .3s}
 .consent{display:grid;grid-template-columns:24px 1fr;gap:10px;font-size:14px;color:var(--gray);align-items:start}
-.consent input{width:22px;height:22px;margin:1px 0 0;accent-color:#17785A}
+.consent input{width:22px;height:22px;margin:1px 0 0;accent-color:#00728F}
 .hp{position:absolute;left:-9999px}
 .msg{border-radius:var(--r);padding:14px 16px;font-size:15px}
-.msg.ok{background:var(--green-soft);color:var(--green)}
+.msg.ok{background:var(--soft);color:var(--deep);border-left:5px solid var(--petrol)}
 .msg.err{background:var(--orange-soft);color:var(--orange)}
 .msg[hidden]{display:none}
 .small{font-size:13px;color:var(--gray)}
@@ -246,7 +251,7 @@ button,input,select{font:inherit;color:inherit}
 <section class="solicitud" id="alta">
   <div class="alta-top">
     <div class="wrap">
-      <p style="font-size:13px;color:#BFE6D3">SIXCO · Operación YPF</p><h2>Solicitud de alta</h2>
+      <p style="font-size:13px;color:#BFE3EC">SIXCO · Operación YPF</p><h2>Solicitud de alta</h2>
       <p>Si cumplís los requisitos, completá esta solicitud para que avancemos. El área documental de SIXCO revisa la información y te contacta. ¿Todavía no viste los requisitos? <a href="index.html" style="color:#fff">Revisalos acá</a>.</p>
       <nav class="pasos" aria-label="Pasos de la solicitud"><a href="#paso1">1 · Empresa</a><a href="#paso2">2 · Unidades</a><a href="#paso3">3 · Enviar</a></nav>
     </div>
