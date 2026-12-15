@@ -53,7 +53,9 @@ button,input,select{font:inherit;color:inherit}
 .head-tag{margin-left:auto;font-size:13px;color:#5E6062;white-space:nowrap}
 .head-btn{flex:none;text-decoration:none;font-size:14px;font-weight:500;color:#fff;background:#17785A;border-radius:999px;padding:8px 16px;min-height:38px;display:flex;align-items:center;white-space:nowrap}
 .head-btn.ghost{background:#E6F1F4;color:#00566C}
-@media (max-width:560px){.head-tag{display:none}.head-btn{margin-left:auto}.brand .sx{height:42px}.brand .ypf{height:26px}}
+.head-btn small,.btn.ghost small{font-size:.85em;font-weight:400;opacity:.9;margin-left:4px}
+@media (max-width:900px){.head-tag{display:none}}
+@media (max-width:560px){.head-btn{display:block;font-size:12.5px;padding:7px 14px;line-height:1.25;white-space:normal;text-align:center;max-width:200px}.head-btn small,.btn.ghost small{display:block;margin:2px 0 0}.btn.ghost{display:block;text-align:center}.head-btn{margin-left:auto}.brand .sx{height:42px}.brand .ypf{height:26px}}
 .nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 16px 10px;margin-inline:-16px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}
 .nav::-webkit-scrollbar{display:none}
 .nav a{flex:none;text-decoration:none;font-size:13px;color:#00566C;background:#E6F1F4;padding:7px 12px;border-radius:999px;min-height:34px;display:flex;align-items:center;white-space:nowrap}
@@ -70,7 +72,7 @@ button,input,select{font:inherit;color:inherit}
         <img class="ypf" src="assets/logo-ypf.png" alt="YPF" width="73" height="28">
       </div>
       <div class="head-tag">Alta de subcontratistas</div>
-      <a class="head-btn" href="alta.html">Pedir el alta</a>
+      <a class="head-btn" href="alta.html">Pedir el alta como subcontratista <small>(solo nuevas empresas)</small></a>
     </div>
   </div>
 </header>
@@ -97,7 +99,7 @@ button,input,select{font:inherit;color:inherit}
 <section class="hero">
   <div class="wrap">
     <h1>Sumá tus unidades a la Operación YPF<span>Todo lo que necesitás para darte de alta como subcontratista.</span></h1>
-    <div class="cta"><a class="btn light" href="#requisitos">Ver requisitos</a><a class="btn ghost" href="alta.html">Pedir el alta</a></div>
+    <div class="cta"><a class="btn light" href="#requisitos">Ver requisitos</a><a class="btn ghost" href="alta.html">Pedir el alta como subcontratista <small>(solo nuevas empresas)</small></a></div>
     <div class="tools"><span>Llevate esta información:</span><a href="assets/operacion-ypf-requisitos.pdf" download><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Descargar PDF</a><button type="button" id="printBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/></svg>Imprimir</button></div>
   </div>
 </section>
